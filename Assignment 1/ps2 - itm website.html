@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #1c1c1c;
+        color: white;
+      }
+
+      #para {
+        font-size: 20px;
+        margin: 40px;
+      }
+
+      #one {
+        color: black;
+        font-style: normal;
+      }
+
+      button {
+        font-size: 18px;
+        background-color: chocolate;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        cursor: pointer;
+      }
+
+      fieldset {
+        height: auto;
+        width: 400px;
+        position: absolute;
+        top: 40px;
+        right: 0;
+        border-radius: 20px;
+        margin: 50px;
+        padding: 10px;
+        background-color: #181a1b;
+        border: 1px solid #3a3d3f;
+      }
+
+      label {
+        font-size: 28px;
+        text-align: center;
+      }
+
+      #name {
+        font-size: 18px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #email {
+        font-size: 18px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #Number {
+        font-size: 18px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #state {
+        font-size: 22px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #city {
+        font-size: 22px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #Captcha {
+        font-size: 18px;
+        border: 1px solid;
+        border-radius: 10px;
+      }
+
+      #tnc {
+        font-size: 14px;
+      }
+
+      #submit {
+        font-size: 18px;
+        text-align: center;
+        left: 30px;
+        width: 100%;
+        background-color: #8b1538;
+      }
+
+      span {
+        background-color: brown;
+        border: 1px brown;
+        border-radius: 10px;
+        padding: 2px 12px;
+      }
+
+      fieldset > label {
+        display: block;
+        font-weight: bold;
+      }
+
+      #name,
+      #email,
+      #Number,
+      #state,
+      #city,
+      #Captcha {
+        background-color: transparent;
+        color: white;
+        border-color: #3a3d3f;
+        padding: 12px;
+        box-sizing: border-box;
+      }
+
+      #name,
+      #email,
+      #Number {
+        width: 100%;
+      }
+
+      #state,
+      #city {
+        width: 48%;
+        font-size: 16px;
+      }
+
+      .abc label {
+        font-size: 18px;
+      }
+
+      #Captcha {
+        width: 55%;
+      }
+
+      #name:focus,
+      #email:focus,
+      #Number:focus,
+      #state:focus,
+      #city:focus,
+      #Captcha:focus {
+        outline: none;
+        border-color: #8b1538;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <div id="para">
+        <h1>
+          <p>
+            Join India's <br>
+            <span>Top MBA College</span> In <br>
+            <span>Kharghar, Navi Mumbai</span>
+          </p>
+        </h1>
+        <ul>
+          <li>10 Industry Benchmarked Specializations</li>
+          <li>35+ Value added Professional</li>
+          <li>Global Immersion Programs</li>
+          <li>100% placement record</li>
+        </ul>
+
+        <h2>Admission Open for 2026-30</h2>
+
+        <button>Download Brochure</button>
+      </div>
+
+      <div class="info">
+        <fieldset>
+          <br>
+
+          <label>Enquire Now</label>
+
+          <br><br>
+
+          <div class="abc">
+            <input id="name" type="text" placeholder="Enter your full name*">
+            <br><br>
+            <input id="email" type="email" placeholder="Enter your email">
+            <br /><br />
+            <input id="Number" type="number" placeholder="Enter your number">
+            <br><br>
+            <select id="state">
+              <option>Select your course</option>
+            </select>
+            <select id="city">
+              <option>Select your city</option>
+            </select>
+            <br><br>
+            <label> AGqghw</label>
+            <input id="Captcha" type="text" placeholder="Enter Captcha*">
+            <br><br>
+            <input type="checkbox" id="box">
+            <label id="tnc">
+              By submitting this form you authorize & allow ITM to connect with
+              you. This will override the registry on DND/NDNC.
+            </label>
+            <br><br><br>
+            <button id="submit">Submit now</button>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: linear-gradient(to right, rgb(248, 174, 186), rgb(212, 77, 77))
+        }
+        #tom{
+            position: absolute;
+            top: 200px;
+            left:170px;
+            animation: TOM 2s infinite alternate;
+        }
+        #jerry{
+            position: absolute;
+            top: 300px;
+            left:200px;
+            animation: JERRY 2s infinite alternate;
+        }
+         @keyframes TOM {
+            from{
+                transform: translate(0px);
+            }
+            to{
+                transform: translateX(700px);
+            }
+        }
+        @keyframes JERRY{
+            from{
+               transform: translateX(700px); 
+            }
+            to{
+                transform: translate(0px);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="tom">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuzN-yn2M_NK2U9ayMMpG93bCx5oJRq35sc7wKo3QXdA&s=10" alt="tom">
+    </div>
+    <div id="jerry">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcppYIGUd1ExGeXOYwqIgDuwQSXFLkNCFyEzAMCIFgIw&s=10" alt="jerry" heifh
+        300px width="350px">
+    </div>
+</body>
+</html>

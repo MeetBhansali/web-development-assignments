@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyLab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9fb;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px 6%;
+            background-color: white;
+            box-shadow: 0 2px 5px lightgray;
+        }
+
+        .logo {
+            background: linear-gradient(to right, #a855d9, #4169e1);
+            color: white;
+            padding: 12px 22px;
+            font-size: 23px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            color: royalblue;
+        }
+
+        .main {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 35px;
+            padding: 50px 6%;
+        }
+
+        .left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            order: 1;
+            min-width: 0;
+            gap: 15px;
+        }
+
+        .left h5 {
+            color: royalblue;
+            margin: 0;
+        }
+
+        .left h1 {
+            font-size: 30px;
+            color: #292929;
+            margin: 0;
+        }
+
+        .left p {
+            color: gray;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .video {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .video img {
+            width: 35%;
+            height: 6rem;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 22px;
+            order: 2;
+            min-width: 0;
+        }
+
+        .feature-row {
+            display: flex;
+            flex: 1 1 0;
+            align-items: stretch;
+            gap: 22px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 25px 20px;
+            background-color: white;
+            box-shadow: 0 3px 15px #e4e4e4;
+            border-radius: 10px;
+            gap: 12px;
+            overflow-wrap: break-word;
+        }
+
+        .circle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-self: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            color: white;
+            font-size: 25px;
+        }
+
+        .blue {
+            background-color: cornflowerblue;
+        }
+
+        .pink {
+            background-color: mediumvioletred;
+        }
+
+        .orange {
+            background-color: coral;
+        }
+
+        .green {
+            background-color: lightseagreen;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: #333333;
+            margin: 0;
+        }
+
+        .card p {
+            color: gray;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .main {
+                flex-direction: column;
+            }
+
+            .features {
+                order: 1;
+            }
+
+            .left {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feature-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">StudyLab</div>
+
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Course</a>
+            <a href="#">Instructor</a>
+            <a href="#">Blog</a>
+            <a href="#">Contact</a>
+            <a href="#">Login</a>
+            <a href="#">Register</a>
+            <a href="#">Help</a>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="left">
+
+            <h5>WELCOME TO STUDYLAB</h5>
+
+            <h1>We Are StudyLab An Online Learning Center</h1>
+
+            <p>
+                A small river named Duden flows by their place
+                and supplies it with the necessary regelialia.
+                It is a paradisematic country, in which roasted
+                parts of sentences fly into your mouth.
+            </p>
+
+            <p>
+                Far far away, behind the word mountains,
+                far from the countries Vokalia and Consonantia,
+                there live the blind texts.
+            </p>
+
+            <div class="video">
+
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400" alt="Students learning">
+
+                <div>
+                    Learn anything from StudyLab,
+                    Watch video
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature-row">
+
+                <div class="card">
+
+                    <div class="circle blue">📄</div>
+
+                    <h3>Top Quality Content</h3>
+
+                    <p>
+                        A small river named Duden flows by
+                        their place and supplies it with
+                        useful information.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="circle pink">👨‍🏫</div>
+
+                    <h3>Highly Skilled Instructor</h3>
+
+                    <p>
+                        Our skilled instructors provide useful
+                        information and help students understand
+                        different topics and improve their
+                        learning skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="feature-row">
+
+                <div class="card">
+
+                    <div class="circle orange">🗺️</div>
+
+                    <h3>World Class & Quiz</h3>
+
+                    <p>
+                        A small river named Duden flows by
+                        their place and supplies useful
+                        learning materials.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="circle green">🎓</div>
+
+                    <h3>Get Certified</h3>
+
+                    <p>
+                        A small river named Duden flows by
+                        their place and supplies certification.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

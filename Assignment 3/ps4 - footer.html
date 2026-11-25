@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main-footer {
+            display: grid;
+            grid-template-areas:
+                "brand details details details"
+                "last last last last";
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            background-color: #18265c;
+            color: white;
+            width: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .brand-box {
+            grid-area: brand;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #18265c;
+            padding: 45px;
+        }
+
+        .brand-box h1 {
+            background-color: #111111;
+            color: coral;
+            padding: 45px 35px;
+            font-size: 32px;
+            border-radius: 8px;
+        }
+
+        .footer-menu {
+            grid-area: details;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background-color: #4354a5;
+            padding: 35px;
+            gap: 25px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-item h3 {
+            font-size: 20px;
+        }
+
+        .menu-item p {
+            font-size: 14px;
+            color: #eeeeee;
+        }
+
+        .last-section {
+            grid-area: last;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #191919;
+            padding: 22px;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .last-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .main-footer {
+                grid-template-areas:
+                    "details details details"
+                    "brand brand brand"
+                    "last last last";
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-menu {
+                grid-template-columns: repeat(4, 1fr);
+                padding: 25px;
+                gap: 15px;
+            }
+
+            .brand-box {
+                padding: 30px;
+            }
+
+            .brand-box h1 {
+                padding: 25px;
+                font-size: 26px;
+            }
+
+            .last-section {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .main-footer {
+                grid-template-areas:
+                    "last"
+                    "details"
+                    "brand";
+                grid-template-columns: 1fr;
+            }
+
+            .footer-menu {
+                grid-template-columns: 4fr;
+                padding: 40px;
+            }
+
+            .menu-item {
+                padding: 15px;
+                border-bottom: 1px solid lightgray;
+            }
+
+            .menu-item p {
+                font-size: 13px;
+            }
+
+            .last-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+            }
+
+            .brand-box {
+                padding: 30px;
+            }
+
+            .brand-box h1 {
+                font-size: 26px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <footer class="main-footer">
+
+        <div class="brand-box">
+            <h1>LOGO</h1>
+        </div>
+
+        <div class="footer-menu">
+
+            <div class="menu-item">
+                <h3>Shop</h3>
+                <p>Gift cards</p>
+                <p>Etsy Registry</p>
+                <p>Sitemap</p>
+                <p>Etsy blog</p>
+                <p>Etsy United Kingdom</p>
+                <p>Etsy Germany</p>
+                <p>Etsy Canada</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Sell</h3>
+                <p>Sell on Etsy</p>
+                <p>Teams</p>
+                <p>Forums</p>
+                <p>Affiliates &amp; Creators</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>About</h3>
+                <p>Etsy, Inc.</p>
+                <p>Policies</p>
+                <p>Investors</p>
+                <p>Careers</p>
+                <p>Press</p>
+                <p>Impact</p>
+                <p>Legal imprint</p>
+            </div>
+
+            <div class="menu-item">
+                <h3>Shop</h3>
+                <p>Gift cards</p>
+                <p>Etsy Registry</p>
+                <p>Sitemap</p>
+                <p>Etsy blog</p>
+                <p>Etsy United Kingdom</p>
+                <p>Etsy Germany</p>
+                <p>Etsy Canada</p>
+            </div>
+
+        </div>
+
+        <div class="last-section">
+
+            <p>
+                <i class="fa-regular fa-flag"></i>
+                India | English (IN) |
+                <i class="fa-solid fa-indian-rupee-sign"></i> (INR)
+            </p>
+
+            <p>
+                <a href=""><i class="fa-regular fa-copyright"></i> 2024 Etsy, Inc. |</a>
+                <a href="">Privacy |</a>
+                <a href="">Terms of use |</a>
+                <a href="">Internet based ads |</a>
+                <a href="">Local shops |</a>
+                <a href="">Regions |</a>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

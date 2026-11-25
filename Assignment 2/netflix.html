@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            gap: 20px;
+        }
+
+        #brand img {
+            width: 150px;
+        }
+
+        #navbuttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #language {
+            background-color: black;
+            border: 1px solid gray;
+            color: white;
+            border-radius: 5px;
+            height: 35px;
+            width: 100px;
+            font-size: 16px;
+        }
+
+        #login {
+            height: 35px;
+            width: 85px;
+            border-radius: 5px;
+            color: white;
+            background-color: #e50914;
+            border: none;
+            cursor: pointer;
+        }
+
+        #intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 600px;
+            padding: 30px;
+            gap: 15px;
+            background: linear-gradient(to bottom, black, #120610);
+        }
+
+        #heading {
+            font-size: 52px;
+            margin: 0;
+        }
+
+        #intro h3 {
+            margin: 0;
+        }
+
+        #intro p {
+            margin: 5px 0;
+        }
+
+        #membership {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #mail {
+            height: 52px;
+            width: 350px;
+            border-radius: 5px;
+            background-color: #161616;
+            border: 1px solid gray;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        #join {
+            color: white;
+            background-color: #e50914;
+            border: none;
+            border-radius: 5px;
+            height: 52px;
+            width: 190px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #login:hover, #join:hover {
+            background-color: #bd0710;
+        }
+
+        #line {
+            border: none;
+            height: 4px;
+            background: linear-gradient(to right, black, red, black);
+        }
+
+        .section-title {
+            width: 80%;
+            margin: 40px auto 15px;
+        }
+
+        #benefits {
+            width: 80%;
+            margin: auto;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            width: 23%;
+            min-height: 270px;
+            border-radius: 15px;
+            padding: 20px;
+            gap: 12px;
+            background: linear-gradient(to bottom right, #191936, #350f2b);
+        }
+
+        .card h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .card p {
+            color: #c5c5c5;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .card i {
+            font-size: 40px;
+            color: #e65a9b;
+            align-self: flex-end;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        #questions {
+            width: 80%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 50px;
+        }
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            margin: 0;
+            font-size: 22px;
+            background-color: #2d2d2d;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .question:hover {
+            background-color: #414141;
+        }
+
+        @media (max-width: 1000px) {
+            .card {
+                width: 48%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 5%;
+                flex-wrap: wrap;
+            }
+
+            #brand img {
+                width: 110px;
+            }
+
+            #heading {
+                font-size: 36px;
+            }
+
+            #intro {
+                min-height: 500px;
+            }
+
+            #membership {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            #mail {
+                width: 90%;
+            }
+
+            #benefits, #questions, .section-title {
+                width: 90%;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div id="brand">
+            <img src="https://occ.a.nflxso.net/dnmt/api/v6/iL4oJVDYZ8KLSrJ6eG2OwtghbfQ/AAAAAf58AA8Z6nusXt5B-ppRug_vXEqLa657gFe5CBe4jVeSA_CxcsmYrZxZZxXSgwU5KA0aGs7lVPrdcDefw_XxI6W0EFno5krXI88dYw3BUM6HEZRO_N4ZTMzoYhMd-g4S3fo8XIxOME4.svg" alt="Netflix">
+        </div>
+
+        <div id="navbuttons">
+
+            <i class="fa-solid fa-language"></i>
+
+            <select id="language">
+                <option>English</option>
+                <option>Hindi</option>
+            </select>
+
+            <button type="button" id="login">
+                <strong>Sign In</strong>
+            </button>
+
+        </div>
+
+    </header>
+
+    <div id="intro">
+
+        <h1 id="heading">
+            Unlimited movies, <br>
+            shows, and more
+        </h1>
+
+        <h3>Starts at ₹149. Cancel at any time.</h3>
+
+        <p>
+            Ready to watch? Enter your email to create or restart your membership.
+        </p>
+
+        <div id="membership">
+
+            <input type="email" placeholder="Email address" id="mail">
+
+            <button type="button" id="join">
+                <strong>Get Started </strong>
+            </button>
+
+        </div>
+
+    </div>
+
+    <hr id="line">
+
+    <div class="section-title">
+        <h2>More reasons to join</h2>
+    </div>
+
+    <div id="benefits">
+
+        <div class="card">
+
+            <h2>Enjoy on your TV</h2>
+
+            <p>
+                Watch on smart TVs, PlayStation, Xbox, Chromecast,
+                Apple TV, Blu-ray players and more.
+            </p>
+
+            <i class="fa-solid fa-tv"></i>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Download your shows to watch offline</h2>
+
+            <p>
+                Save your favourite shows and movies to watch
+                whenever you want.
+            </p>
+
+            <i class="fa-solid fa-circle-arrow-down"></i>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Watch everywhere</h2>
+
+            <p>
+                Stream unlimited movies and TV shows on your
+                phone, tablet, laptop and TV.
+            </p>
+
+            <i class="fa-solid fa-binoculars"></i>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Create profiles for kids</h2>
+
+            <p>
+                Let kids enjoy their favourite characters
+                in a space created just for them.
+            </p>
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div id="questions">
+
+        <h2 class="question">
+            What is Netflix?
+            <i class="fa-solid fa-plus"></i>
+        </h2>
+
+        <h2 class="question">
+            How much does Netflix cost?
+            <i class="fa-solid fa-plus"></i>
+        </h2>
+
+        <h2 class="question">
+            Where can I watch?
+            <i class="fa-solid fa-plus"></i>
+        </h2>
+
+    </div>
+
+</body>
+</html>

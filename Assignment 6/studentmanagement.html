@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: white;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+h1 {
+    text-align: center;
+    color: crimson;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px;
+    background: crimson;
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+button:hover {
+    background:red;
+}
+
+#search {
+    width: 95%;
+    margin-bottom: 15px;
+}
+
+.student {
+    background:white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border-left: 5px solid red;
+}
+
+.delete {
+    background: #e53935;
+    margin-top: 10px;
+}
+
+#loading {
+    color: red;
+}
+
+#error {
+    color: red;
+}
+
+@media(max-width: 600px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<body>
+
+    <div class="container">
+        <h1>Student Management System</h1>
+
+        <h3>Add New Student</h3>
+
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Student Name" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="text" id="course" placeholder="Course" required>
+
+            <input type="number" id="age" placeholder="Age" min="1" max="100" required>
+
+            <button type="submit">Add Student</button>
+        </form>
+
+        <h3>Student Records</h3>
+
+        <input type="text" id="search" placeholder="Search by name or course">
+
+        <button id="sortBtn">Sort by Age</button>
+
+        <h3>Total Students: <span id="total">0</span></h3>
+
+        <p id="loading"></p>
+        <p id="error"></p>
+
+        <div id="studentList"></div>
+    </div>
+
+    <script src="ps2.js"></script>
+</body>
+</html>

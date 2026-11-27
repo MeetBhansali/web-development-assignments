@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Save and Display City</title>
+</head>
+<body>
+
+    <h2>City Name</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+
+    <button onclick="saveCity()">Save City</button>
+    <button onclick="displayCity()">Display City</button>
+
+    <p id="result"></p>
+
+    <script>
+        function saveCity() {
+            let city = document.getElementById("city").value;
+
+            localStorage.setItem("cityName", city);
+
+            document.getElementById("result").textContent =
+                "City saved successfully.";
+        }
+
+        function displayCity() {
+            let city = localStorage.getItem("cityName");
+
+            if (city == null) {
+                document.getElementById("result").textContent =
+                    "No city found.";
+            } else {
+                document.getElementById("result").textContent = city;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Save Student Name</title>
+</head>
+<body>
+
+    <h2>Save Student Name</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="saveName()">Save</button>
+
+    <p id="result"></p>
+
+    <script>
+        function saveName() {
+            let name = document.getElementById("name").value;
+
+            localStorage.setItem("studentName", name);
+
+            document.getElementById("result").innerHTML =
+                "Student name saved successfully.";
+        }
+    </script>
+
+</body>
+</html>

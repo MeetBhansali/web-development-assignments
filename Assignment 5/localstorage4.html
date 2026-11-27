@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Username</title>
+</head>
+<body>
+
+    <h2>Remove Stored Username</h2>
+
+    <input type="text" id="username" placeholder="Enter username">
+
+    <button onclick="saveUsername()">Save</button>
+    <button onclick="removeUsername()">Remove</button>
+
+    <p id="result"></p>
+
+    <script>
+        function saveUsername() {
+            let username = document.getElementById("username").value;
+
+            localStorage.setItem("username", username);
+
+            document.getElementById("result").textContent =
+                localStorage.getItem("username");
+        }
+
+        function removeUsername() {
+            localStorage.removeItem("username");
+
+            document.getElementById("result").textContent =
+                "Username removed successfully.";
+        }
+    </script>
+
+</body>
+</html>

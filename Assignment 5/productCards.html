@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Cards</title>
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 30px;
+        }
+
+        #products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .card {
+            background-color: white;
+            width: 30%;
+            min-width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px #cccccc;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #222;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Product Store</h1>
+
+    <div id="products"></div>
+
+    <script>
+
+        let productList = [
+            {
+                name: "Laptop",
+                category: "Electronics",
+                price: 45000,
+                rating: 4.5,
+                description: "A laptop for college and everyday work.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8oNCV7csoInS5ym2pfrzq_-OtEqXpCVaX7EPC7LPWIQ&s=10"
+            },
+            {
+                name: "Headphones",
+                category: "Electronics",
+                price: 2000,
+                rating: 4.3,
+                description: "Wireless headphones for listening to music.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRke84PZd2Lb1XIq1MnjZLvWVlToQZu1LYrgFFG13Zatg&s=10"
+            },
+            {
+                name: "Watch",
+                category: "Accessories",
+                price: 1500,
+                rating: 4.2,
+                description: "A simple watch for daily use.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMyg5pqy-vG9MshSvWvLR7qfdNwIBDnBTx1fx4H9JhIQ&s"
+            },
+            {
+                name: "Camera",
+                category: "Electronics",
+                price: 35000,
+                rating: 4.6,
+                description: "A camera for taking pictures and videos.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWbPIwr2e94XCkeNe8J6yJQD2sxxpG7KQPpSPO-KclHA&s=10"
+            },
+            {
+                name: "Backpack",
+                category: "Bags",
+                price: 1200,
+                rating: 4.4,
+                description: "A backpack for college and travelling.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnT5V3XOl61HVyvozBqNdnekJcsGtO6Rya7ZVtaf9m5w&s=10"
+            },
+            {
+                name: "Shoes",
+                category: "Fashion",
+                price: 2500,
+                rating: 4.5,
+                description: "Comfortable shoes for everyday use.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-tKk5moVSGoeB1xLDM7NFaQXCxOtfiHNxqWfkW9XbZQ&s=10"
+            }
+        ];
+
+        let container = document.getElementById("products");
+
+        for (let i = 0; i < productList.length; i++) {
+
+            let product = productList[i];
+
+            let card = document.createElement("div");
+            card.className = "card";
+
+            let image = document.createElement("img");
+            image.src = product.image;
+            image.alt = product.name;
+
+            let name = document.createElement("h3");
+            name.textContent = product.name;
+
+            let category = document.createElement("p");
+            category.textContent = "Category: " + product.category;
+
+            let price = document.createElement("p");
+            price.textContent = "Price: Rs. " + product.price;
+
+            let rating = document.createElement("p");
+            rating.textContent = "Rating: " + product.rating + "/5";
+
+            let description = document.createElement("p");
+            description.textContent = product.description;
+
+            let button = document.createElement("button");
+            button.textContent = "Buy Now";
+
+            button.onclick = function() {
+                alert("You selected " + product.name);
+            };
+
+            card.appendChild(image);
+            card.appendChild(name);
+            card.appendChild(category);
+            card.appendChild(price);
+            card.appendChild(rating);
+            card.appendChild(description);
+            card.appendChild(button);
+
+            container.appendChild(card);
+        }
+
+    </script>
+
+</body>
+</html>

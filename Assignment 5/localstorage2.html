@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Display Student Name</title>
+</head>
+<body>
+
+    <h2>Retrieve Student Name</h2>
+
+    <button onclick="displayName()">Display</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function displayName() {
+            let name = localStorage.getItem("studentName");
+
+            if (name == null) {
+                document.getElementById("result").innerHTML =
+                    "No student name found.";
+            } else {
+                document.getElementById("result").textContent = name;
+            }
+        }
+    </script>
+
+</body>
+</html>

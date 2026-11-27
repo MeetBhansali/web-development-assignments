@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>College Event Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f2f2f2;
+            color: black;
+        }
+
+        header {
+            background-color: darkblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background-color: #222;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .eventinfo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        article {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        aside {
+            flex: 1;
+            min-width: 200px;
+            background-color: #eeeeee;
+            padding: 15px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            border: 0;
+        }
+
+        form {
+            max-width: 500px;
+        }
+
+        input, select, textarea {
+            padding: 8px;
+            margin: 5px 0 15px;
+            max-width: 100%;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 90%;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="home">
+        <h1>ITM Tech Fest</h1>
+        <p>Welcome to our College Event</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#register">Register</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <section id="events">
+            <h2>About Our Event</h2>
+
+            <div class="eventinfo">
+
+                <article>
+                    <h3>ITM Tech Fest 2027</h3>
+
+                    <p>
+                        Our college is organising a technology
+                        event for students. There will be coding
+                        competitions, web development workshops
+                        and other fun activities.
+                    </p>
+
+                    <h3>Event Schedule</h3>
+
+                    <ul>
+                        <li>9:00 AM - Registration</li>
+                        <li>10:00 AM - Opening Ceremony</li>
+                        <li>11:00 AM - Coding Competition</li>
+                        <li>1:00 PM - Lunch Break</li>
+                        <li>2:00 PM - Web Development Workshop</li>
+                        <li>4:00 PM - Prize Distribution</li>
+                    </ul>
+                </article>
+
+                <aside>
+                    <h3>Venue Details</h3>
+
+                    <p>Date: 15 March 2027</p>
+                    <p>Time: 9:00 AM onwards</p>
+                    <p>Venue: College Auditorium</p>
+                    <p>Location: Navi Mumbai, Maharashtra</p>
+                </aside>
+
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Event Gallery</h2>
+
+            <h3>Event Image</h3>
+
+            <img
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700"
+                alt="College event gathering"
+            >
+
+            <h3>Event Promotional Video</h3>
+
+            <video controls>
+                <source src="event.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+            <h3>Welcome Audio</h3>
+
+            <audio controls>
+                <source src="welcome.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </section>
+
+        <section>
+            <h2>Event Location</h2>
+
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.692375658378!2d73.06141857520414!3d19.033272482162534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c3da3f19d2db%3A0x5c7077ac7d59acb0!2sITM%20Skills%20University%2C%20Navi%20Mumbai!5e0!3m2!1sen!2sin!4v1795521144824!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
+
+        <section id="register">
+            <h2>Event Registration Form</h2>
+
+            <form action="#" method="get">
+
+                <label for="fullname">Full Name:</label>
+                <br>
+                <input type="text" id="fullname" name="fullname"
+                       minlength="3" maxlength="50" required>
+                <br>
+
+                <label for="email">Email:</label>
+                <br>
+                <input type="email" id="email" name="email" required>
+                <br>
+
+                <label for="phone">Phone Number:</label>
+                <br>
+                <input type="tel" id="phone" name="phone"
+                       pattern="[0-9]{10}" minlength="10"
+                       maxlength="10" placeholder="10 digit number"
+                       title="Enter a 10 digit number" required>
+                <br>
+
+                <label for="college">College Name:</label>
+                <br>
+                <input type="text" id="college" name="college"
+                       minlength="3" maxlength="100" required>
+                <br>
+
+                <label for="department">Department:</label>
+                <br>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="computer">Computer Engineering</option>
+                    <option value="it">Information Technology</option>
+                    <option value="mechanical">Mechanical Engineering</option>
+                    <option value="civil">Civil Engineering</option>
+                    <option value="other">Other</option>
+                </select>
+                <br>
+
+                <label for="event">Select Event:</label>
+                <br>
+                <select id="event" name="event" required>
+                    <option value="">Choose an Event</option>
+                    <option value="coding">Coding Competition</option>
+                    <option value="web">Web Development Workshop</option>
+                    <option value="quiz">Technical Quiz</option>
+                </select>
+                <br>
+
+                <p>Gender:</p>
+
+                <input type="radio" id="male" name="gender"
+                       value="male" required>
+                <label for="male">Male</label>
+
+                <input type="radio" id="female" name="gender"
+                       value="female">
+                <label for="female">Female</label>
+
+                <input type="radio" id="other" name="gender"
+                       value="other">
+                <label for="other">Other</label>
+
+                <p>Interests:</p>
+
+                <input type="checkbox" id="coding" name="interests"
+                       value="coding">
+                <label for="coding">Coding</label>
+
+                <input type="checkbox" id="web" name="interests"
+                       value="web">
+                <label for="web">Web Development</label>
+
+                <input type="checkbox" id="gaming" name="interests"
+                       value="gaming">
+                <label for="gaming">Gaming</label>
+
+                <br><br>
+
+                <label for="dob">Date of Birth:</label>
+                <br>
+                <input type="date" id="dob" name="dob" required>
+                <br>
+
+                <label for="studentid">Upload Student ID:</label>
+                <br>
+                <input type="file" id="studentid" name="studentid"
+                       accept=".jpg,.jpeg,.png,.pdf" required>
+                <br>
+
+                <label for="comments">Comments:</label>
+                <br>
+                <textarea id="comments" name="comments"
+                          rows="4" maxlength="300"></textarea>
+                <br>
+
+                <button type="submit">Register</button>
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p>Contact the college event coordinator for details.</p>
+        <p>ITM Tech Fest 2027</p>
+    </footer>
+
+</body>
+</html>

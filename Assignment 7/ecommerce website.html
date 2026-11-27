@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Online Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 10px;
+        }
+
+        .cart {
+            margin: 10px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .controls {
+            background-color: white;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        #search {
+            width: 250px;
+        }
+
+        #products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product {
+            background-color: white;
+            width: 30%;
+            min-width: 260px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .product h3 {
+            font-size: 18px;
+        }
+
+        .product p {
+            color: #555;
+        }
+
+        .price {
+            font-weight: bold;
+            color: green;
+            font-size: 20px;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #004499;
+        }
+
+        #loadMore {
+            display: none;
+            margin: 30px auto;
+        }
+
+        #status {
+            text-align: center;
+            color: red;
+        }
+
+        #notice {
+            color: green;
+        }
+
+        #showing {
+            color: #555;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My Online Store</h1>
+
+        <div class="cart">
+            <p id="cartCount">Cart Items: 0</p>
+            <p id="cartTotal">Total: $0.00</p>
+        </div>
+    </header>
+
+    <main>
+
+        <h2>Our Products</h2>
+
+        <div class="controls">
+
+            <input type="text" id="search"
+                   placeholder="Search products">
+
+            <select id="category">
+                <option value="all">All Categories</option>
+            </select>
+
+            <select id="sort">
+                <option value="default">Sort Products</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <p id="status"></p>
+        <p id="notice"></p>
+        <p id="showing"></p>
+
+        <div id="products"></div>
+
+        <button id="loadMore">Load More</button>
+
+    </main>
+
+    <footer>
+        <p>My Online Store</p>
+        <p>Created using HTML, CSS and JavaScript</p>
+    </footer>
+
+    <script>
+
+        let products = [];
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        let visibleCount = 6;
+
+
+        function updateCart() {
+
+            let count = cart.length;
+
+            let total = cart.reduce(function(sum, item) {
+                return sum + item.price;
+            }, 0);
+
+            document.getElementById("cartCount").textContent =
+                "Cart Items: " + count;
+
+            document.getElementById("cartTotal").textContent =
+                "Total: $" + total.toFixed(2);
+        }
+
+
+        function addToCart(product) {
+
+            cart.push({
+                id: product.id,
+                title: product.title,
+                price: product.price
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCart();
+
+            document.getElementById("notice").textContent =
+                product.title + " added to cart.";
+        }
+
+
+        function displayCategories() {
+
+            let categoryBox = document.getElementById("category");
+
+            let categories = products.map(function(product) {
+                return product.category;
+            });
+
+            let uniqueCategories = categories.filter(function(category, index) {
+                return categories.indexOf(category) === index;
+            });
+
+            for (let i = 0; i < uniqueCategories.length; i++) {
+
+                let option = document.createElement("option");
+
+                option.value = uniqueCategories[i];
+                option.textContent = uniqueCategories[i];
+
+                categoryBox.appendChild(option);
+            }
+        }
+
+
+        function displayProducts() {
+
+            let container = document.getElementById("products");
+
+            container.innerHTML = "";
+
+            let searchText = document.getElementById("search").value.toLowerCase();
+
+            let selectedCategory = document.getElementById("category").value;
+
+            let sortValue = document.getElementById("sort").value;
+
+            let filteredProducts = products.filter(function(product) {
+
+                let matchesName = product.title.toLowerCase().includes(searchText);
+
+                let matchesCategory =
+                    selectedCategory === "all" ||
+                    product.category === selectedCategory;
+
+                return matchesName && matchesCategory;
+            });
+
+
+            if (sortValue === "low") {
+
+                filteredProducts.sort(function(a, b) {
+                    return a.price - b.price;
+                });
+
+            } else if (sortValue === "high") {
+
+                filteredProducts.sort(function(a, b) {
+                    return b.price - a.price;
+                });
+
+            } else if (sortValue === "name") {
+
+                filteredProducts.sort(function(a, b) {
+                    return a.title.localeCompare(b.title);
+                });
+            }
+
+
+            let shownProducts = filteredProducts.slice(0, visibleCount);
+
+            document.getElementById("showing").textContent =
+                "Showing " + shownProducts.length +
+                " of " + filteredProducts.length + " products";
+
+
+            if (shownProducts.length === 0) {
+                container.textContent = "No products found.";
+            }
+
+
+            for (let i = 0; i < shownProducts.length; i++) {
+
+                let product = shownProducts[i];
+
+                let card = document.createElement("div");
+                card.className = "product";
+
+                let image = document.createElement("img");
+                image.src = product.image;
+                image.alt = product.title;
+                image.loading = "lazy";
+
+                let name = document.createElement("h3");
+                name.textContent = product.title;
+
+                let category = document.createElement("p");
+                category.textContent = "Category: " + product.category;
+
+                let price = document.createElement("p");
+                price.className = "price";
+                price.textContent = "$" + product.price.toFixed(2);
+
+                let button = document.createElement("button");
+                button.textContent = "Add to Cart";
+
+                button.addEventListener("click", function() {
+                    addToCart(product);
+                });
+
+                card.appendChild(image);
+                card.appendChild(name);
+                card.appendChild(category);
+                card.appendChild(price);
+                card.appendChild(button);
+
+                container.appendChild(card);
+            }
+
+
+            let loadButton = document.getElementById("loadMore");
+
+            if (visibleCount < filteredProducts.length) {
+                loadButton.style.display = "block";
+            } else {
+                loadButton.style.display = "none";
+            }
+        }
+
+
+        function resetProducts() {
+            visibleCount = 6;
+            displayProducts();
+        }
+
+
+        async function getProducts() {
+
+            document.getElementById("status").textContent =
+                "Loading products...";
+
+            try {
+
+                let response = await fetch("https://fakestoreapi.com/products");
+
+                if (!response.ok) {
+                    throw new Error("Failed to load products");
+                }
+
+                products = await response.json();
+
+                displayCategories();
+
+                document.getElementById("status").textContent = "";
+
+                displayProducts();
+
+            } catch (error) {
+
+                document.getElementById("status").textContent =
+                    "Error loading products. Please check your internet connection.";
+
+                document.getElementById("loadMore").style.display = "none";
+            }
+        }
+
+
+        document.getElementById("search").addEventListener("input", function() {
+            resetProducts();
+        });
+
+
+        document.getElementById("category").addEventListener("change", function() {
+            resetProducts();
+        });
+
+
+        document.getElementById("sort").addEventListener("change", function() {
+            resetProducts();
+        });
+
+
+        document.getElementById("loadMore").addEventListener("click", function() {
+            visibleCount = visibleCount + 6;
+            displayProducts();
+        });
+
+
+        updateCart();
+
+        getProducts();
+
+    </script>
+
+</body>
+</html>
